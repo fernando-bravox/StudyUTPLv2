@@ -1,13 +1,16 @@
 import React, { useEffect, useRef } from 'react';
-import { View, Text, StyleSheet, Animated, Easing } from 'react-native';
+import { View, Text, Animated, Easing } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
 import { useNavigation } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { RootStackParamList } from '../../App';
+import { useResponsive } from '../utils/responsive';
 
 type SplashScreenNavigationProp = NativeStackNavigationProp<RootStackParamList, 'Splash'>;
 
 export const SplashScreen: React.FC = () => {
   const navigation = useNavigation<SplashScreenNavigationProp>();
+  const { scaleWidth, scaleHeight, scaleFont } = useResponsive();
   
   // Animaciones
   const fadeAnim = useRef(new Animated.Value(0)).current;
@@ -46,14 +49,39 @@ export const SplashScreen: React.FC = () => {
   }, [navigation, fadeAnim, scaleAnim, slideAnim]);
 
   return (
-    <View style={styles.container}>
+    <View style={{
+      flex: 1,
+      backgroundColor: '#F5F0FA',
+      justifyContent: 'center',
+      alignItems: 'center',
+      overflow: 'hidden',
+    }}>
       {/* Elementos decorativos de fondo */}
-      <View style={styles.circle1} />
-      <View style={styles.circle2} />
+      <View style={{
+        position: 'absolute',
+        width: scaleWidth(400),
+        height: scaleWidth(400),
+        borderRadius: scaleWidth(200),
+        backgroundColor: '#E6D7F5',
+        top: -scaleHeight(100),
+        right: -scaleWidth(100),
+      }} />
+      <View style={{
+        position: 'absolute',
+        width: scaleWidth(300),
+        height: scaleWidth(300),
+        borderRadius: scaleWidth(150),
+        backgroundColor: '#F5C8D5',
+        bottom: -scaleHeight(80),
+        left: -scaleWidth(80),
+      }} />
       
       <Animated.View
         style={[
-          styles.content,
+          {
+            alignItems: 'center',
+            zIndex: 1,
+          },
           {
             opacity: fadeAnim,
             transform: [
@@ -63,114 +91,71 @@ export const SplashScreen: React.FC = () => {
           },
         ]}
       >
-        <View style={styles.logoWrapper}>
-          <View style={styles.logoOuter}>
-            <View style={styles.logoInner}>
-              <Text style={styles.logoIcon}>📚</Text>
+        <View style={{
+          marginBottom: scaleHeight(32),
+        }}>
+          <View style={{
+            width: scaleWidth(140),
+            height: scaleWidth(140),
+            borderRadius: scaleWidth(70),
+            backgroundColor: '#CBB2E6',
+            justifyContent: 'center',
+            alignItems: 'center',
+          }}>
+            <View style={{
+              width: scaleWidth(110),
+              height: scaleWidth(110),
+              borderRadius: scaleWidth(55),
+              backgroundColor: '#FFFFFF',
+              justifyContent: 'center',
+              alignItems: 'center',
+              shadowColor: '#9B7ED9',
+              shadowOffset: { width: 0, height: scaleHeight(12) },
+              shadowOpacity: 0.2,
+              shadowRadius: scaleWidth(24),
+              elevation: 18,
+            }}>
+              <Ionicons name="book" size={scaleFont(56)} color="#9B7ED9" />
             </View>
           </View>
         </View>
         
-        <Text style={styles.title}>StudyUTPL</Text>
-        <View style={styles.divider} />
-        <Text style={styles.slogan}>Organiza tu tiempo, alcanza tus metas.</Text>
+        <Text style={{
+          fontSize: scaleFont(42),
+          fontWeight: '800',
+          color: '#4A4A68',
+          letterSpacing: 1,
+          marginBottom: scaleHeight(16),
+        }}>StudyUTPL</Text>
+        <View style={{
+          width: scaleWidth(80),
+          height: scaleHeight(4),
+          backgroundColor: '#9B7ED9',
+          borderRadius: scaleWidth(2),
+          marginBottom: scaleHeight(16),
+        }} />
+        <Text style={{
+          fontSize: scaleFont(18),
+          color: '#8E8EA9',
+          textAlign: 'center',
+          opacity: 0.9,
+          fontWeight: '500',
+          letterSpacing: 0.3,
+          lineHeight: scaleHeight(26),
+        }}>Organiza tu tiempo, alcanza tus metas.</Text>
         
-        <View style={styles.loaderContainer}>
-          <View style={styles.loader} />
+        <View style={{
+          marginTop: scaleHeight(48),
+        }}>
+          <View style={{
+            width: scaleWidth(40),
+            height: scaleHeight(4),
+            backgroundColor: '#CBB2E6',
+            borderRadius: scaleWidth(2),
+            overflow: 'hidden',
+          }} />
         </View>
       </Animated.View>
     </View>
   );
 };
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#0F52BA',
-    justifyContent: 'center',
-    alignItems: 'center',
-    overflow: 'hidden',
-  },
-  circle1: {
-    position: 'absolute',
-    width: 400,
-    height: 400,
-    borderRadius: 200,
-    backgroundColor: 'rgba(255, 255, 255, 0.08)',
-    top: -100,
-    right: -100,
-  },
-  circle2: {
-    position: 'absolute',
-    width: 300,
-    height: 300,
-    borderRadius: 150,
-    backgroundColor: 'rgba(255, 255, 255, 0.06)',
-    bottom: -80,
-    left: -80,
-  },
-  content: {
-    alignItems: 'center',
-    zIndex: 1,
-  },
-  logoWrapper: {
-    marginBottom: 32,
-  },
-  logoOuter: {
-    width: 140,
-    height: 140,
-    borderRadius: 70,
-    backgroundColor: 'rgba(255, 255, 255, 0.2)',
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  logoInner: {
-    width: 110,
-    height: 110,
-    borderRadius: 55,
-    backgroundColor: '#FFFFFF',
-    justifyContent: 'center',
-    alignItems: 'center',
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 10 },
-    shadowOpacity: 0.25,
-    shadowRadius: 20,
-    elevation: 15,
-  },
-  logoIcon: {
-    fontSize: 58,
-  },
-  title: {
-    fontSize: 42,
-    fontWeight: '800',
-    color: '#FFFFFF',
-    letterSpacing: 1,
-    marginBottom: 16,
-  },
-  divider: {
-    width: 80,
-    height: 4,
-    backgroundColor: '#FFFFFF',
-    borderRadius: 2,
-    marginBottom: 16,
-  },
-  slogan: {
-    fontSize: 18,
-    color: '#FFFFFF',
-    textAlign: 'center',
-    opacity: 0.9,
-    fontWeight: '500',
-    letterSpacing: 0.3,
-    lineHeight: 26,
-  },
-  loaderContainer: {
-    marginTop: 48,
-  },
-  loader: {
-    width: 40,
-    height: 4,
-    backgroundColor: 'rgba(255, 255, 255, 0.4)',
-    borderRadius: 2,
-    overflow: 'hidden',
-  },
-});

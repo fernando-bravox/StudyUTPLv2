@@ -1,22 +1,23 @@
 import React, { useState } from 'react';
-import { View, Text, StyleSheet, ScrollView, KeyboardAvoidingView, Platform, TouchableOpacity, StatusBar } from 'react-native';
+import { View, Text, ScrollView, TouchableOpacity, StatusBar } from 'react-native';
 import { TextInput, Button, Chip } from 'react-native-paper';
 import { Ionicons } from '@expo/vector-icons';
 import { useNavigation } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
-import { MainTabParamList } from '../../App';
+import { RootStackParamList } from '../../App';
 import { useAppContext } from '../context/AppContext';
 import { Priority } from '../types';
 import DateTimePicker from '@react-native-community/datetimepicker';
-import { scaleWidth, scaleHeight, scaleFont, SCREEN_WIDTH } from '../utils/responsive';
+import { useResponsive } from '../utils/responsive';
 
-type NewTaskScreenNavigationProp = NativeStackNavigationProp<MainTabParamList, 'NewTask'>;
+type NewTaskScreenNavigationProp = NativeStackNavigationProp<RootStackParamList, 'NewTask'>;
 
-const colors = ['#EF4444', '#F59E0B', '#0F52BA', '#10B981', '#8B5CF6', '#EC4899'];
+const colors = ['#9B7ED9', '#F5C8D5', '#A8E6CF', '#FFF1C1', '#CBB2E6', '#E6D7F5'];
 
 export const NewTaskScreen: React.FC = () => {
   const navigation = useNavigation<NewTaskScreenNavigationProp>();
   const { addTask } = useAppContext();
+  const { scaleWidth, scaleHeight, scaleFont } = useResponsive();
   const [name, setName] = useState('');
   const [subject, setSubject] = useState('');
   const [description, setDescription] = useState('');
@@ -52,68 +53,128 @@ export const NewTaskScreen: React.FC = () => {
   };
 
   return (
-    <KeyboardAvoidingView
-      style={styles.container}
-      behavior={Platform.OS === 'ios' ? 'padding' : undefined}
-    >
-      <StatusBar barStyle="light-content" backgroundColor="#0F52BA" />
+    <View style={{
+      flex: 1,
+      backgroundColor: '#F5F0FA',
+    }}>
+      <StatusBar barStyle="dark-content" backgroundColor="#F5F0FA" />
       
       {/* Header */}
-      <View style={styles.header}>
-        <TouchableOpacity onPress={() => navigation.goBack()} style={styles.backButton}>
-          <Ionicons name="arrow-back" size={scaleFont(24)} color="#FFFFFF" />
+      <View style={{
+        flexDirection: 'row',
+        alignItems: 'center',
+        justifyContent: 'space-between',
+        paddingHorizontal: scaleWidth(24),
+        paddingTop: scaleHeight(60),
+        paddingBottom: scaleHeight(24),
+        backgroundColor: '#FFFFFF',
+      }}>
+        <TouchableOpacity onPress={() => navigation.goBack()} style={{
+          width: scaleWidth(44),
+          height: scaleWidth(44),
+          justifyContent: 'center',
+          alignItems: 'center',
+        }}>
+          <Ionicons name="arrow-back" size={scaleFont(24)} color="#4A4A68" />
         </TouchableOpacity>
-        <Text style={styles.title}>Nueva Tarea</Text>
+        <Text style={{
+          fontSize: scaleFont(22),
+          fontWeight: '800',
+          color: '#4A4A68',
+        }}>Nueva Tarea</Text>
         <View style={{ width: scaleWidth(44) }} />
       </View>
 
       <ScrollView 
-        style={styles.content} 
+        style={{
+          flex: 1,
+        }} 
         showsVerticalScrollIndicator={true}
-        contentContainerStyle={styles.scrollContent}
+        contentContainerStyle={{
+          paddingBottom: scaleHeight(40),
+        }}
       >
         {/* Form */}
-        <View style={styles.form}>
-          <View style={styles.inputContainer}>
-            <Text style={styles.inputLabel}>Nombre de la tarea</Text>
+        <View style={{
+          paddingHorizontal: scaleWidth(24),
+          paddingTop: scaleHeight(24),
+        }}>
+          <View style={{
+            marginBottom: scaleHeight(20),
+          }}>
+            <Text style={{
+              fontSize: scaleFont(14),
+              fontWeight: '700',
+              color: '#4A4A68',
+              marginBottom: scaleHeight(8),
+              marginLeft: scaleWidth(4),
+            }}>Nombre de la tarea</Text>
             <TextInput
               placeholder="Ej: Tarea de matemáticas"
               value={name}
               onChangeText={setName}
               mode="outlined"
-              style={styles.input}
-              outlineStyle={styles.inputOutline}
+              style={{
+                backgroundColor: '#FFFFFF',
+                fontSize: scaleFont(16),
+              }}
+              outlineStyle={{
+                borderRadius: scaleWidth(16),
+                borderWidth: 1.5,
+              }}
               theme={{ 
                 colors: { 
-                  primary: '#0F52BA',
-                  onSurfaceVariant: '#64748B',
-                  outline: '#E2E8F0',
+                  primary: '#9B7ED9',
+                  onSurfaceVariant: '#8E8EA9',
+                  outline: '#E6D7F5',
                 } 
               }}
             />
           </View>
 
-          <View style={styles.inputContainer}>
-            <Text style={styles.inputLabel}>Materia</Text>
+          <View style={{
+            marginBottom: scaleHeight(20),
+          }}>
+            <Text style={{
+              fontSize: scaleFont(14),
+              fontWeight: '700',
+              color: '#4A4A68',
+              marginBottom: scaleHeight(8),
+              marginLeft: scaleWidth(4),
+            }}>Materia</Text>
             <TextInput
               placeholder="Ej: Matemáticas"
               value={subject}
               onChangeText={setSubject}
               mode="outlined"
-              style={styles.input}
-              outlineStyle={styles.inputOutline}
+              style={{
+                backgroundColor: '#FFFFFF',
+                fontSize: scaleFont(16),
+              }}
+              outlineStyle={{
+                borderRadius: scaleWidth(16),
+                borderWidth: 1.5,
+              }}
               theme={{ 
                 colors: { 
-                  primary: '#0F52BA',
-                  onSurfaceVariant: '#64748B',
-                  outline: '#E2E8F0',
+                  primary: '#9B7ED9',
+                  onSurfaceVariant: '#8E8EA9',
+                  outline: '#E6D7F5',
                 } 
               }}
             />
           </View>
 
-          <View style={styles.inputContainer}>
-            <Text style={styles.inputLabel}>Descripción</Text>
+          <View style={{
+            marginBottom: scaleHeight(20),
+          }}>
+            <Text style={{
+              fontSize: scaleFont(14),
+              fontWeight: '700',
+              color: '#4A4A68',
+              marginBottom: scaleHeight(8),
+              marginLeft: scaleWidth(4),
+            }}>Descripción</Text>
             <TextInput
               placeholder="Describe tu tarea..."
               value={description}
@@ -121,70 +182,128 @@ export const NewTaskScreen: React.FC = () => {
               mode="outlined"
               multiline
               numberOfLines={4}
-              style={styles.input}
-              outlineStyle={styles.inputOutline}
+              style={{
+                backgroundColor: '#FFFFFF',
+                fontSize: scaleFont(16),
+              }}
+              outlineStyle={{
+                borderRadius: scaleWidth(16),
+                borderWidth: 1.5,
+              }}
               theme={{ 
                 colors: { 
-                  primary: '#0F52BA',
-                  onSurfaceVariant: '#64748B',
-                  outline: '#E2E8F0',
+                  primary: '#9B7ED9',
+                  onSurfaceVariant: '#8E8EA9',
+                  outline: '#E6D7F5',
                 } 
               }}
             />
           </View>
 
-          <View style={styles.inputContainer}>
-            <Text style={styles.inputLabel}>Fecha</Text>
+          <View style={{
+            marginBottom: scaleHeight(20),
+          }}>
+            <Text style={{
+              fontSize: scaleFont(14),
+              fontWeight: '700',
+              color: '#4A4A68',
+              marginBottom: scaleHeight(8),
+              marginLeft: scaleWidth(4),
+            }}>Fecha</Text>
             <TouchableOpacity 
-              style={styles.dateButton} 
+              style={{
+                backgroundColor: '#FFFFFF',
+                padding: scaleWidth(16),
+                borderRadius: scaleWidth(16),
+                borderWidth: 1.5,
+                borderColor: '#E6D7F5',
+                flexDirection: 'row',
+                alignItems: 'center',
+              }} 
               onPress={() => setShowDatePicker(true)}
               activeOpacity={0.7}
             >
-              <Ionicons name="calendar-outline" size={scaleFont(22)} color="#0F52BA" />
-              <Text style={styles.dateButtonText}>{formatDate(date)}</Text>
-              <Ionicons name="chevron-forward" size={scaleFont(20)} color="#CBD5E1" />
+              <Ionicons name="calendar-outline" size={scaleFont(22)} color="#9B7ED9" />
+              <Text style={{
+                flex: 1,
+                fontSize: scaleFont(16),
+                color: '#4A4A68',
+                marginLeft: scaleWidth(12),
+              }}>{formatDate(date)}</Text>
+              <Ionicons name="chevron-forward" size={scaleFont(20)} color="#C4B8D8" />
             </TouchableOpacity>
           </View>
 
-          <View style={styles.inputContainer}>
-            <Text style={styles.inputLabel}>Hora</Text>
+          <View style={{
+            marginBottom: scaleHeight(20),
+          }}>
+            <Text style={{
+              fontSize: scaleFont(14),
+              fontWeight: '700',
+              color: '#4A4A68',
+              marginBottom: scaleHeight(8),
+              marginLeft: scaleWidth(4),
+            }}>Hora</Text>
             <TextInput
               placeholder="18:00"
               value={time}
               onChangeText={setTime}
               mode="outlined"
-              style={styles.input}
-              outlineStyle={styles.inputOutline}
-              left={<TextInput.Icon icon="time-outline" color="#64748B" />}
+              style={{
+                backgroundColor: '#FFFFFF',
+                fontSize: scaleFont(16),
+              }}
+              outlineStyle={{
+                borderRadius: scaleWidth(16),
+                borderWidth: 1.5,
+              }}
+              left={<TextInput.Icon icon="time-outline" color="#8E8EA9" />}
               theme={{ 
                 colors: { 
-                  primary: '#0F52BA',
-                  onSurfaceVariant: '#64748B',
-                  outline: '#E2E8F0',
+                  primary: '#9B7ED9',
+                  onSurfaceVariant: '#8E8EA9',
+                  outline: '#E6D7F5',
                 } 
               }}
             />
           </View>
 
-          <View style={styles.inputContainer}>
-            <Text style={styles.inputLabel}>Prioridad</Text>
-            <View style={styles.priorityContainer}>
+          <View style={{
+            marginBottom: scaleHeight(20),
+          }}>
+            <Text style={{
+              fontSize: scaleFont(14),
+              fontWeight: '700',
+              color: '#4A4A68',
+              marginBottom: scaleHeight(8),
+              marginLeft: scaleWidth(4),
+            }}>Prioridad</Text>
+            <View style={{
+              flexDirection: 'row',
+              gap: scaleWidth(12),
+            }}>
               {(['Alta', 'Media', 'Baja'] as Priority[]).map((p) => (
                 <Chip
                   key={p}
                   selected={priority === p}
                   onPress={() => setPriority(p)}
                   style={[
-                    styles.priorityChip,
+                    {
+                      flex: 1,
+                      paddingVertical: scaleHeight(4),
+                    },
                     { 
-                      backgroundColor: priority === p ? '#0F52BA' : '#F8FAFC',
-                      borderColor: priority === p ? '#0F52BA' : '#E2E8F0',
+                      backgroundColor: priority === p ? '#9B7ED9' : '#F5F0FA',
+                      borderColor: priority === p ? '#9B7ED9' : '#E6D7F5',
                       borderWidth: 1.5,
                     }
                   ]}
                   textStyle={[
-                    styles.priorityChipText,
-                    { color: priority === p ? '#FFFFFF' : '#64748B' }
+                    {
+                      fontSize: scaleFont(14),
+                      fontWeight: '700',
+                    },
+                    { color: priority === p ? '#FFFFFF' : '#8E8EA9' }
                   ]}
                 >
                   {p}
@@ -193,36 +312,75 @@ export const NewTaskScreen: React.FC = () => {
             </View>
           </View>
 
-          <View style={styles.inputContainer}>
-            <Text style={styles.inputLabel}>Tiempo estimado</Text>
+          <View style={{
+            marginBottom: scaleHeight(20),
+          }}>
+            <Text style={{
+              fontSize: scaleFont(14),
+              fontWeight: '700',
+              color: '#4A4A68',
+              marginBottom: scaleHeight(8),
+              marginLeft: scaleWidth(4),
+            }}>Tiempo estimado</Text>
             <TextInput
               placeholder="2h"
               value={estimatedTime}
               onChangeText={setEstimatedTime}
               mode="outlined"
-              style={styles.input}
-              outlineStyle={styles.inputOutline}
-              left={<TextInput.Icon icon="timer-outline" color="#64748B" />}
+              style={{
+                backgroundColor: '#FFFFFF',
+                fontSize: scaleFont(16),
+              }}
+              outlineStyle={{
+                borderRadius: scaleWidth(16),
+                borderWidth: 1.5,
+              }}
+              left={<TextInput.Icon icon="timer-outline" color="#8E8EA9" />}
               theme={{ 
                 colors: { 
-                  primary: '#0F52BA',
-                  onSurfaceVariant: '#64748B',
-                  outline: '#E2E8F0',
+                  primary: '#9B7ED9',
+                  onSurfaceVariant: '#8E8EA9',
+                  outline: '#E6D7F5',
                 } 
               }}
             />
           </View>
 
-          <View style={styles.inputContainer}>
-            <Text style={styles.inputLabel}>Color</Text>
-            <View style={styles.colorsContainer}>
+          <View style={{
+            marginBottom: scaleHeight(20),
+          }}>
+            <Text style={{
+              fontSize: scaleFont(14),
+              fontWeight: '700',
+              color: '#4A4A68',
+              marginBottom: scaleHeight(8),
+              marginLeft: scaleWidth(4),
+            }}>Color</Text>
+            <View style={{
+              flexDirection: 'row',
+              gap: scaleWidth(16),
+            }}>
               {colors.map((color) => (
                 <TouchableOpacity
                   key={color}
                   style={[
-                    styles.colorCircle,
+                    {
+                      width: scaleWidth(48),
+                      height: scaleWidth(48),
+                      borderRadius: scaleWidth(24),
+                      justifyContent: 'center',
+                      alignItems: 'center',
+                    },
                     { backgroundColor: color },
-                    selectedColor === color && styles.selectedColor,
+                    selectedColor === color && {
+                      borderWidth: 3,
+                      borderColor: '#FFFFFF',
+                      shadowColor: '#9B7ED9',
+                      shadowOffset: { width: 0, height: scaleHeight(2) },
+                      shadowOpacity: 0.3,
+                      shadowRadius: scaleWidth(12),
+                      elevation: 4,
+                    },
                   ]}
                   onPress={() => setSelectedColor(color)}
                   activeOpacity={0.7}
@@ -238,10 +396,24 @@ export const NewTaskScreen: React.FC = () => {
           <Button
             mode="contained"
             onPress={handleSave}
-            style={styles.saveButton}
-            contentStyle={styles.saveButtonContent}
-            buttonColor="#0F52BA"
-            labelStyle={styles.saveButtonLabel}
+            style={{
+              marginTop: scaleHeight(8),
+              borderRadius: scaleWidth(16),
+              elevation: 4,
+              shadowColor: '#9B7ED9',
+              shadowOffset: { width: 0, height: scaleHeight(4) },
+              shadowOpacity: 0.3,
+              shadowRadius: scaleWidth(12),
+            }}
+            contentStyle={{
+              paddingVertical: scaleHeight(8),
+            }}
+            buttonColor="#9B7ED9"
+            labelStyle={{
+              fontSize: scaleFont(16),
+              fontWeight: '700',
+              letterSpacing: 0.3,
+            }}
           >
             Guardar Tarea
           </Button>
@@ -261,125 +433,6 @@ export const NewTaskScreen: React.FC = () => {
           }}
         />
       )}
-    </KeyboardAvoidingView>
+    </View>
   );
 };
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#F8FAFC',
-  },
-  header: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    paddingHorizontal: scaleWidth(20),
-    paddingTop: scaleHeight(60),
-    paddingBottom: scaleHeight(24),
-    backgroundColor: '#0F52BA',
-  },
-  backButton: {
-    width: scaleWidth(44),
-    height: scaleWidth(44),
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  title: {
-    fontSize: scaleFont(22),
-    fontWeight: '800',
-    color: '#FFFFFF',
-  },
-  content: {
-    flex: 1,
-  },
-  scrollContent: {
-    paddingBottom: scaleHeight(40),
-  },
-  form: {
-    paddingHorizontal: scaleWidth(20),
-    paddingTop: scaleHeight(24),
-  },
-  inputContainer: {
-    marginBottom: scaleHeight(20),
-  },
-  inputLabel: {
-    fontSize: scaleFont(14),
-    fontWeight: '700',
-    color: '#0F172A',
-    marginBottom: scaleHeight(8),
-    marginLeft: scaleWidth(4),
-  },
-  input: {
-    backgroundColor: '#FFFFFF',
-    fontSize: scaleFont(16),
-  },
-  inputOutline: {
-    borderRadius: scaleWidth(16),
-    borderWidth: 1.5,
-  },
-  dateButton: {
-    backgroundColor: '#FFFFFF',
-    padding: scaleWidth(16),
-    borderRadius: scaleWidth(16),
-    borderWidth: 1.5,
-    borderColor: '#E2E8F0',
-    flexDirection: 'row',
-    alignItems: 'center',
-  },
-  dateButtonText: {
-    flex: 1,
-    fontSize: scaleFont(16),
-    color: '#0F172A',
-    marginLeft: scaleWidth(12),
-  },
-  priorityContainer: {
-    flexDirection: 'row',
-    gap: scaleWidth(12),
-  },
-  priorityChip: {
-    flex: 1,
-    paddingVertical: scaleHeight(4),
-  },
-  priorityChipText: {
-    fontSize: scaleFont(14),
-    fontWeight: '700',
-  },
-  colorsContainer: {
-    flexDirection: 'row',
-    gap: scaleWidth(16),
-  },
-  colorCircle: {
-    width: scaleWidth(48),
-    height: scaleWidth(48),
-    borderRadius: scaleWidth(24),
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  selectedColor: {
-    borderWidth: 3,
-    borderColor: '#FFFFFF',
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: scaleHeight(2) },
-    shadowOpacity: 0.2,
-    shadowRadius: scaleWidth(8),
-    elevation: 4,
-  },
-  saveButton: {
-    marginTop: scaleHeight(8),
-    borderRadius: scaleWidth(16),
-    elevation: 4,
-    shadowColor: '#0F52BA',
-    shadowOffset: { width: 0, height: scaleHeight(4) },
-    shadowOpacity: 0.3,
-    shadowRadius: scaleWidth(12),
-  },
-  saveButtonContent: {
-    paddingVertical: scaleHeight(8),
-  },
-  saveButtonLabel: {
-    fontSize: scaleFont(16),
-    fontWeight: '700',
-    letterSpacing: 0.3,
-  },
-});

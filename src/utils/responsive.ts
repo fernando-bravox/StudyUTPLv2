@@ -1,50 +1,83 @@
-import { Dimensions, PixelRatio } from 'react-native';
-
-const { width: SCREEN_WIDTH, height: SCREEN_HEIGHT } = Dimensions.get('window');
+import { useWindowDimensions, PixelRatio } from 'react-native';
 
 const BASE_WIDTH = 375; // iPhone SE/X as base
 const BASE_HEIGHT = 812;
-const MAX_WIDTH = 480; // Cap scaling for large screens
+const MAX_WIDTH_MOBILE = 480; // Cap scaling for large mobile screens
+const TABLET_BREAKPOINT = 768;
+const DESKTOP_BREAKPOINT = 1024;
 const MIN_WIDTH = 320; // Minimum scale
 
-function getEffectiveWidth(width: number) {
-  if (width > MAX_WIDTH) {
-    return MAX_WIDTH;
-  }
-  if (width < MIN_WIDTH) {
-    return MIN_WIDTH;
-  }
-  return width;
+export function useResponsive() {
+  const { width, height } = useWindowDimensions();
+  
+  const scaleWidth = (size: number): number => {
+    const isDesktop = width >= DESKTOP_BREAKPOINT;
+    const isTablet = width >= TABLET_BREAKPOINT && width < DESKTOP_BREAKPOINT;
+    
+    if (isDesktop) {
+      // En escritorio: usar tamaño base directamente, no escalar demasiado
+      return size;
+    }
+    if (isTablet) {
+      // En tablet: ajuste moderado
+      const ratio = Math.min(1.2, width / 768);
+      return Math.round(size * ratio);
+    }
+    // En móviles: escalado normal
+    const effectiveWidth = Math.min(width, MAX_WIDTH_MOBILE);
+    const ratio = effectiveWidth / BASE_WIDTH;
+    return Math.round(size * ratio);
+  };
+
+  const scaleHeight = (size: number): number => {
+    const isDesktop = width >= DESKTOP_BREAKPOINT;
+    if (isDesktop) {
+      return size;
+    }
+    const ratio = height / BASE_HEIGHT;
+    return Math.round(size * ratio);
+  };
+
+  const scaleFont = (size: number): number => {
+    const isDesktop = width >= DESKTOP_BREAKPOINT;
+    const isTablet = width >= TABLET_BREAKPOINT && width < DESKTOP_BREAKPOINT;
+    
+    if (isDesktop) {
+      // En escritorio: usar tamaño de fuente base
+      return size;
+    }
+    if (isTablet) {
+      // En tablet: ajuste moderado
+      const ratio = Math.min(1.15, width / 768);
+      return Math.round(PixelRatio.roundToNearestPixel(size * ratio));
+    }
+    // En móviles: escalado normal
+    const effectiveWidth = Math.min(width, MAX_WIDTH_MOBILE);
+    const ratio = effectiveWidth / BASE_WIDTH;
+    return Math.round(PixelRatio.roundToNearestPixel(size * ratio));
+  };
+
+  const isDesktop = width >= DESKTOP_BREAKPOINT;
+  const isTablet = width >= TABLET_BREAKPOINT && width < DESKTOP_BREAKPOINT;
+  const isMobile = width < TABLET_BREAKPOINT;
+
+  const getResponsiveValue = <T>(small: T, medium: T, large: T): T => {
+    if (width >= DESKTOP_BREAKPOINT) return large;
+    if (width >= TABLET_BREAKPOINT) return medium;
+    return small;
+  };
+
+  return {
+    width,
+    height,
+    scaleWidth,
+    scaleHeight,
+    scaleFont,
+    isDesktop,
+    isTablet,
+    isMobile,
+    getResponsiveValue,
+  };
 }
 
-export function scaleWidth(size: number): number {
-  const effectiveWidth = getEffectiveWidth(SCREEN_WIDTH);
-  const ratio = size / BASE_WIDTH;
-  return Math.round(effectiveWidth * ratio);
-}
-
-export function scaleHeight(size: number): number {
-  const ratio = size / BASE_HEIGHT;
-  const scaled = SCREEN_HEIGHT * ratio;
-  return Math.round(scaled);
-}
-
-export function scaleFont(size: number): number {
-  const effectiveWidth = getEffectiveWidth(SCREEN_WIDTH);
-  const ratio = size / BASE_WIDTH;
-  const newSize = effectiveWidth * ratio;
-  return Math.round(PixelRatio.roundToNearestPixel(newSize));
-}
-
-export function isTablet(): boolean {
-  const aspectRatio = SCREEN_HEIGHT / SCREEN_WIDTH;
-  return SCREEN_WIDTH >= 768 && aspectRatio < 2;
-}
-
-export function getResponsiveValue<T>(small: T, medium: T, large: T): T {
-  if (SCREEN_WIDTH >= 768) return large;
-  if (SCREEN_WIDTH >= 414) return medium;
-  return small;
-}
-
-export { SCREEN_WIDTH, SCREEN_HEIGHT };
+export { TABLET_BREAKPOINT, DESKTOP_BREAKPOINT };

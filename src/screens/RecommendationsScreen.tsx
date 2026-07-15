@@ -1,24 +1,63 @@
 import React from 'react';
-import { View, Text, StyleSheet, ScrollView } from 'react-native';
+import { View, Text, ScrollView } from 'react-native';
 import { Card } from 'react-native-paper';
 import { sampleRecommendations } from '../data/sampleData';
+import { useResponsive } from '../utils/responsive';
 
 export const RecommendationsScreen: React.FC = () => {
+  const { scaleWidth, scaleHeight, scaleFont } = useResponsive();
+  
   return (
-    <View style={styles.container}>
-      <View style={styles.header}>
-        <Text style={styles.title}>Recomendaciones</Text>
-        <Text style={styles.subtitle}>Consejos para mejorar tu productividad</Text>
-      </View>
-
-      <ScrollView style={styles.recommendationsList} showsVerticalScrollIndicator={false}>
-        {sampleRecommendations.map(recommendation => (
-          <Card key={recommendation.id} style={styles.recommendationCard}>
-            <Card.Content style={styles.recommendationContent}>
-              <Text style={styles.recommendationIcon}>{recommendation.icon}</Text>
-              <View>
-                <Text style={styles.recommendationTitle}>{recommendation.title}</Text>
-                <Text style={styles.recommendationDescription}>{recommendation.description}</Text>
+    <View style={{
+      flex: 1,
+      backgroundColor: 'transparent',
+      width: '100%',
+      maxWidth: scaleWidth(1000),
+      alignSelf: 'center',
+    }}>
+      <ScrollView 
+        style={{
+          flex: 1,
+          width: '100%',
+        }} 
+        showsVerticalScrollIndicator={true}
+        contentContainerStyle={{
+          paddingBottom: scaleHeight(20),
+        }}
+      >
+        {sampleRecommendations.map(rec => (
+          <Card key={rec.id} style={{
+            marginBottom: scaleHeight(12),
+            borderRadius: scaleWidth(20),
+            backgroundColor: '#FFFFFF',
+            shadowColor: '#9B7ED9',
+            shadowOffset: { width: 0, height: scaleHeight(2) },
+            shadowOpacity: 0.06,
+            shadowRadius: scaleWidth(8),
+            elevation: 2,
+          }}>
+            <Card.Content style={{
+              flexDirection: 'row',
+              alignItems: 'flex-start',
+              gap: scaleWidth(16),
+            }}>
+              <Text style={{
+                fontSize: scaleFont(40),
+              }}>{rec.icon}</Text>
+              <View style={{
+                flex: 1,
+              }}>
+                <Text style={{
+                  fontSize: scaleFont(18),
+                  fontWeight: '700',
+                  color: '#4A4A68',
+                  marginBottom: scaleHeight(8),
+                }}>{rec.title}</Text>
+                <Text style={{
+                  fontSize: scaleFont(15),
+                  color: '#8E8EA9',
+                  lineHeight: scaleHeight(22),
+                }}>{rec.description}</Text>
               </View>
             </Card.Content>
           </Card>
@@ -27,58 +66,3 @@ export const RecommendationsScreen: React.FC = () => {
     </View>
   );
 };
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#F5F7FA',
-  },
-  header: {
-    padding: 24,
-    backgroundColor: '#FFFFFF',
-    paddingTop: 48,
-  },
-  title: {
-    fontSize: 28,
-    fontWeight: 'bold',
-    color: '#212121',
-    marginBottom: 4,
-  },
-  subtitle: {
-    fontSize: 16,
-    color: '#757575',
-  },
-  recommendationsList: {
-    flex: 1,
-    paddingHorizontal: 16,
-    paddingTop: 16,
-  },
-  recommendationCard: {
-    marginBottom: 12,
-    borderRadius: 16,
-    elevation: 2,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 1 },
-    shadowOpacity: 0.1,
-    shadowRadius: 2,
-  },
-  recommendationContent: {
-    flexDirection: 'row',
-    alignItems: 'flex-start',
-    gap: 16,
-  },
-  recommendationIcon: {
-    fontSize: 40,
-  },
-  recommendationTitle: {
-    fontSize: 18,
-    fontWeight: '600',
-    color: '#212121',
-    marginBottom: 8,
-  },
-  recommendationDescription: {
-    fontSize: 15,
-    color: '#757575',
-    lineHeight: 22,
-  },
-});
