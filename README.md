@@ -1,8 +1,8 @@
 # StudyUTPL · Study planner
 
-[Live demo](https://fernando-bravox.github.io/fernando-bravox/study.html) · [Portfolio](https://fernando-bravox.github.io/fernando-bravox/) · [Interactive source](showcase/index.html)
+[Open application](https://fernando-bravox.github.io/fernando-bravox/study.html) · [Portfolio](https://fernando-bravox.github.io/fernando-bravox/) · [Interactive source](showcase/index.html)
 
-Schedule assignments, change due dates and track weekly progress by course.
+Create, edit and delete assignments, mark them complete and export the week as CSV. Course totals update when due dates change.
 
 ![StudyUTPL web interface](showcase/preview.jpg)
 

@@ -508,7 +508,7 @@
           font-size: 14px;
         }
       }
-    </style>
+    article{background-image:linear-gradient(transparent 31px,#7464ab09 32px);background-size:100% 32px} .week button{border-radius:22px} .hero{border-radius:28px} </style>
   </head>
   <body class="study">
     <header>
@@ -582,8 +582,8 @@
         $("nav a").textContent = t("Portfolio", "Portafolio") + " ↗";
         $("main").innerHTML = html;
         $("footer").textContent = t(
-          "Interactive demo · Fictional records saved in this browser",
-          "Demo interactiva · Registros ficticios guardados en este navegador",
+          "Sample data · Saved in this browser",
+          "Datos de ejemplo · Guardados en este navegador",
         );
       }
       function ring(n) {
@@ -702,7 +702,7 @@
           t("Pending", "Pendientes"),
           t("Completed", "Completadas"),
         ];
-        frame(`<section><div><small>${t("STUDY PLANNER", "AGENDA DE ESTUDIO")}</small><h1>${t("My week", "Mi semana")}</h1><p>${dateLabel(first)} – ${dateLabel(week[6], { day: "numeric", month: "short", year: "numeric" })}</p></div><div class="actions"><button data-days="-7" aria-label="${t("Previous week", "Semana anterior")}">←</button><button data-days="0">${t("Today", "Hoy")}</button><button data-days="7" aria-label="${t("Next week", "Semana siguiente")}">→</button></div></section>
+        frame(`<section><div><small>${t("STUDY PLANNER", "AGENDA DE ESTUDIO")}</small><h1>${t("My week", "Mi semana")}</h1><button id="weekCSV">${t("Export week","Exportar semana")} ↓</button><p>${dateLabel(first)} – ${dateLabel(week[6], { day: "numeric", month: "short", year: "numeric" })}</p></div><div class="actions"><button data-days="-7" aria-label="${t("Previous week", "Semana anterior")}">←</button><button data-days="0">${t("Today", "Hoy")}</button><button data-days="7" aria-label="${t("Next week", "Semana siguiente")}">→</button></div></section>
  <div class="layout"><div class="stack"><article><div class="flex"><h2>${t("Calendar", "Calendario")}</h2><small>${all.length} ${t("TASKS", "TAREAS")}</small></div>
  <div class="week">${week.map((day) => `<button data-day="${day}" aria-pressed="${day === selected}"><span>${dateLabel(day, { weekday: "short" })}</span><b>${+day.slice(-2)}</b><i>${data.filter((x) => x.day === day && !x.done).length || "–"}</i></button>`).join("")}</div>
  <div class="flex"><h2>${dateLabel(selected, { weekday: "long", day: "numeric", month: "short" })}</h2><select aria-label="${t("View", "Mostrar")}" id="filter">${options.map((name, i) => `<option value="${i}" ${i === filter ? "selected" : ""}>${name}</option>`).join("")}</select></div>
@@ -721,6 +721,7 @@
  <form><h2>${current ? t("Edit task", "Editar tarea") : t("New task", "Nueva tarea")}</h2><label>${t("Task", "Actividad")}<input name="task" required maxlength="100" placeholder="${t("Read chapter 3", "Leer capítulo 3")}" value="${esc(current ? local(current.text) : "")}"></label>
  <label>${t("Course", "Materia")}<select name="subject">${subjects.map((s, i) => `<option value="${i}" ${i === current?.subject ? "selected" : ""}>${local(s)}</option>`).join("")}</select></label><label>${t("Due date", "Fecha de entrega")}<input required type="date" name="day" value="${current?.day || selected}"></label>
  <button class="primary">${current ? t("Save changes", "Guardar cambios") : t("Add task", "Agregar tarea")}</button>${current ? '<button type="button" id="cancel">' + t("Cancel", "Cancelar") + "</button>" : ""}</form></div></div>`);
+        $("#weekCSV").onclick=()=>csv([[t("Date","Fecha"),t("Task","Tarea"),t("Completed","Completada")],...all.map(x=>[x.day,local(x.text),x.done?t("Yes","Sí"):"No"])])
         document.querySelectorAll("[data-days]").forEach(
           (b) =>
             (b.onclick = () => {
