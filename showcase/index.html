@@ -1,0 +1,793 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>StudyUTPL · fernando-bravox</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        --bg: #f5f6fa;
+        --card: white;
+        --ink: #19243e;
+        --muted: #53617a;
+        --line: #e1e5ee;
+        --accent: #2357d8;
+        --light: #e6eeff;
+        --pop: #bbefdc;
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          15px/1.45 Arial,
+          sans-serif;
+      }
+      body.study {
+        --bg: #14121e;
+        --card: #201d2d;
+        --ink: #fcf9ff;
+        --muted: #beb8d0;
+        --line: #393344;
+        --accent: #b9a0ff;
+        --light: #353047;
+        --pop: #f4ca80;
+      }
+      body.forum {
+        --bg: #f6f3ed;
+        --card: #fffefa;
+        --ink: #252922;
+        --muted: #60655a;
+        --line: #dfded4;
+        --accent: #1c654b;
+        --light: #dff0e4;
+        --pop: #ffd28d;
+      }
+      header,
+      section,
+      .flex,
+      .row,
+      nav,
+      .langs,
+      .actions {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      header,
+      section,
+      .flex {
+        justify-content: space-between;
+      }
+      header {
+        background: var(--card);
+        border-bottom: 1px solid var(--line);
+        padding: 16px max(4%, calc(50% - 550px));
+      }
+      main,
+      footer {
+        width: min(1100px, 92%);
+        margin: auto;
+      }
+      header b {
+        font-size: 21px;
+        letter-spacing: -0.8px;
+      }
+      header b span {
+        display: inline-grid;
+        place-items: center;
+        width: 35px;
+        height: 35px;
+        background: var(--accent);
+        border-radius: 11px;
+        margin-right: 8px;
+        color: var(--card);
+        vertical-align: middle;
+      }
+      .langs {
+        border: 1px solid var(--line);
+        padding: 3px;
+        border-radius: 12px;
+        gap: 2px;
+      }
+      button,
+      input,
+      textarea,
+      select {
+        font: inherit;
+        color: inherit;
+        border: 1px solid var(--line);
+        background: var(--card);
+        border-radius: 10px;
+        padding: 11px 14px;
+        min-width: 0;
+        max-width: 100%;
+      }
+      button,
+      a {
+        cursor: pointer;
+        font-size: 14px;
+        font-weight: 600;
+      }
+      button {
+        transition: filter 0.15s;
+      }
+      button:hover {
+        filter: brightness(0.91);
+      }
+      button.active,
+      button[aria-pressed="true"],
+      button.primary {
+        background: var(--accent);
+        color: var(--card);
+        border-color: transparent;
+      }
+      button.soft {
+        background: var(--light);
+        color: var(--accent);
+        border-color: transparent;
+      }
+      .langs button {
+        padding: 7px;
+        border: 0;
+        font-size: 12px;
+      }
+      a {
+        text-decoration: none;
+        color: var(--accent);
+      }
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+        overflow-wrap: anywhere;
+      }
+      h1 {
+        font-size: clamp(32px, 4vw, 51px);
+        line-height: 1.1;
+        letter-spacing: -0.055em;
+        margin: 8px 0;
+      }
+      h2 {
+        font-size: 21px;
+        letter-spacing: -0.6px;
+      }
+      h3 {
+        font-size: 16px;
+      }
+      p,
+      footer {
+        color: var(--muted);
+        font-size: 14px;
+      }
+      small {
+        font: 600 12px monospace;
+        letter-spacing: 1px;
+        color: var(--accent);
+      }
+      section {
+        padding: 38px 0 25px;
+      }
+      .actions {
+        flex-wrap: wrap;
+      }
+      .layout {
+        display: grid;
+        grid-template-columns: minmax(0, 2.1fr) minmax(285px, 1fr);
+        gap: 20px;
+        align-items: start;
+      }
+      article,
+      aside,
+      form,
+      .hero {
+        padding: 23px;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        min-width: 0;
+      }
+      .row {
+        padding: 16px 0;
+        border-bottom: 1px solid var(--line);
+        flex-wrap: wrap;
+      }
+      .row:last-child {
+        border: 0;
+      }
+      .grow {
+        flex: 1;
+        min-width: 110px;
+        overflow-wrap: anywhere;
+      }
+      .avatar {
+        width: 39px;
+        height: 39px;
+        display: grid;
+        place-items: center;
+        background: var(--light);
+        color: var(--accent);
+        border-radius: 50%;
+        font-weight: bold;
+        font-size: 13px;
+      }
+      strong {
+        font-size: 39px;
+        letter-spacing: -1.7px;
+      }
+      .hero {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: var(--accent);
+        color: var(--card);
+        position: relative;
+        overflow: hidden;
+        border: none;
+        gap: 12px;
+        margin-bottom: 20px;
+      }
+      .hero p,
+      .hero small {
+        color: inherit;
+      }
+      .hero strong {
+        font-size: 48px;
+        display: block;
+      }
+      .hero .ring {
+        border-radius: 50%;
+        background: conic-gradient(var(--pop) var(--pct), #ffffff42 0);
+        padding: 10px;
+        flex: none;
+      }
+      .ring b {
+        display: grid;
+        place-items: center;
+        background: var(--accent);
+        border-radius: 50%;
+        width: 76px;
+        height: 76px;
+        font-size: 20px;
+      }
+      .stack {
+        display: grid;
+        gap: 16px;
+        min-width: 0;
+      }
+      .pill {
+        display: inline-block;
+        background: var(--light);
+        color: var(--accent);
+        border-radius: 8px;
+        font-size: 12px;
+        font-weight: 600;
+        padding: 6px 9px;
+      }
+      .row button {
+        padding: 8px 10px;
+        font-size: 13px;
+      }
+      .bar {
+        height: 7px;
+        border-radius: 10px;
+        overflow: hidden;
+        background: var(--light);
+        margin: 10px 0 22px;
+      }
+      .bar div {
+        background: var(--accent);
+        height: 100%;
+        border-radius: 10px;
+      }
+      label {
+        font-size: 14px;
+        font-weight: bold;
+        display: block;
+      }
+      form > * {
+        display: block;
+        width: 100%;
+        margin-top: 14px;
+      }
+      form > *:first-child {
+        margin: 0;
+      }
+      label input,
+      label select,
+      textarea {
+        width: 100%;
+        margin-top: 6px;
+        font-weight: normal;
+      }
+      textarea {
+        resize: vertical;
+        min-height: 85px;
+      }
+      footer {
+        margin: 32px auto;
+        padding: 20px 0;
+        border-top: 1px solid var(--line);
+      }
+      .week {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        gap: 6px;
+        margin: 16px 0;
+      }
+      .week button {
+        display: grid;
+        gap: 6px;
+        padding: 12px 3px;
+      }
+      .week span {
+        font-size: 12px;
+      }
+      .week b {
+        font-size: 20px;
+      }
+      .week i {
+        font-size: 12px;
+        font-style: normal;
+      }
+      .done {
+        text-decoration: line-through;
+        color: var(--muted);
+      }
+      .study .hero {
+        background: linear-gradient(118deg, #c4b2ff, #a782fa);
+      }
+      .study .hero .ring b {
+        background: #b99bff;
+      }
+      .forum h1,
+      .forum article h2 {
+        font-family: Georgia, serif;
+        font-weight: 500;
+      }
+      .forum article h2 {
+        font-size: 24px;
+        margin: 14px 0 8px;
+      }
+      .forum .hero {
+        background: #174a39;
+        padding: 28px;
+      }
+      .forum .hero h2 {
+        font: 34px Georgia;
+        letter-spacing: -1.2px;
+      }
+      .forum article p {
+        white-space: pre-wrap;
+        font-size: 15px;
+      }
+      .forum .hero .symbol {
+        font: 64px Georgia;
+        color: #ffcc87;
+      }
+      .forum .actions {
+        margin-top: 17px;
+      }
+      .forum .actions button {
+        font-size: 13px;
+        padding: 7px 11px;
+      }
+      .forum .row {
+        justify-content: space-between;
+      }
+      .forum aside button {
+        width: 100%;
+        text-align: left;
+        margin-top: 8px;
+      }
+      .reply {
+        padding: 12px 15px;
+        margin-top: 12px;
+        background: var(--bg);
+        border-radius: 10px;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+      }
+      .replyform {
+        padding: 0;
+        margin-top: 12px;
+        border: 0;
+      }
+      .muted {
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .empty {
+        padding: 25px 4px;
+      }
+      .tag {
+        font: 12px monospace;
+      }
+      .flex {
+        flex-wrap: wrap;
+      }
+      input[type="checkbox"] {
+        width: 20px;
+        height: 20px;
+        accent-color: var(--accent);
+      }
+      .focus {
+        outline: 2px solid var(--accent);
+      }
+      .controls {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 7px;
+      }
+      .controls input {
+        flex: 1;
+        width: 155px;
+      }
+      .controls select {
+        max-width: 100%;
+      }
+      @media (max-width: 830px) {
+        .layout {
+          grid-template-columns: 1fr;
+        }
+        section {
+          align-items: start;
+          flex-direction: column;
+          padding: 27px 0 18px;
+        }
+        .layout > .stack {
+          min-width: 0;
+        }
+        .row {
+          gap: 9px;
+        }
+        .row .actions {
+          gap: 5px;
+        }
+        header {
+          gap: 6px;
+          flex-wrap: wrap;
+        }
+        header b {
+          font-size: 18px;
+        }
+        header a {
+          font-size: 13px;
+        }
+        nav {
+          gap: 8px;
+        }
+        article,
+        aside,
+        form,
+        .hero {
+          padding: 17px;
+        }
+        .week {
+          gap: 3px;
+        }
+        .hero strong {
+          font-size: 37px;
+        }
+        .hero .ring {
+          padding: 7px;
+        }
+        .ring b {
+          width: 58px;
+          height: 58px;
+          font-size: 16px;
+        }
+        .forum .hero {
+          padding: 18px;
+        }
+        .forum .hero .symbol {
+          display: none;
+        }
+        .week span {
+          font-size: 10px;
+        }
+        .week b {
+          font-size: 17px;
+        }
+        .controls input {
+          min-width: 120px;
+        }
+        .row .grow {
+          min-width: 105px;
+        }
+        .row button {
+          font-size: 12px;
+          padding: 7px;
+        }
+        .forum .flex {
+          gap: 7px;
+        }
+        body {
+          font-size: 14px;
+        }
+      }
+    </style>
+  </head>
+  <body class="study">
+    <header>
+      <b><span>S</span>StudyUTPL</b>
+      <nav>
+        <a href="https://fernando-bravox.github.io/fernando-bravox/"
+          >Portfolio ↗</a
+        >
+        <div class="langs">
+          <button class="language" lang="en" aria-label="English">EN</button
+          ><button class="language" lang="es" aria-label="Español">ES</button>
+        </div>
+      </nav>
+    </header>
+    <main></main>
+    <footer></footer>
+    <script>
+      const $ = (q) => document.querySelector(q);
+      const key = "portfolio." + document.body.className + ".v2";
+      const read = (k, initial) => {
+        try {
+          return JSON.parse(localStorage.getItem(k)) ?? initial;
+        } catch {
+          return initial;
+        }
+      };
+      const esc = (v) =>
+        String(v)
+          .replaceAll("&", "&amp;")
+          .replaceAll("<", "&lt;")
+          .replaceAll(">", "&gt;")
+          .replaceAll('"', "&quot;")
+          .replaceAll("'", "&#39;");
+      let lang = "en";
+      function language() {
+        try {
+          lang = localStorage.getItem("bravo.lang") === "es" ? "es" : "en";
+        } catch {}
+      }
+      language();
+      const t = (en, es) => (lang === "es" ? es : en);
+      const local = (v) => (Array.isArray(v) ? t(...v) : v);
+      function save() {
+        localStorage.setItem(key, JSON.stringify(data));
+        render();
+      }
+      function csv(rows) {
+        const cell = (v) => {
+          let x = String(v);
+          if (/^\s*[+=@-]/.test(x)) x = "'" + x;
+          return '"' + x.replaceAll('"', '""') + '"';
+        };
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(
+          new Blob(
+            ["\ufeff" + rows.map((r) => r.map(cell).join(",")).join("\r\n")],
+            { type: "text/csv;charset=utf-8" },
+          ),
+        );
+        a.download = key + ".csv";
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+      }
+      function frame(html) {
+        document.documentElement.lang = lang;
+        document
+          .querySelectorAll("[lang].language")
+          .forEach((b) =>
+            b.setAttribute("aria-pressed", String(lang === b.lang)),
+          );
+        $("nav a").textContent = t("Portfolio", "Portafolio") + " ↗";
+        $("main").innerHTML = html;
+        $("footer").textContent = t(
+          "Interactive demo · Fictional records saved in this browser",
+          "Demo interactiva · Registros ficticios guardados en este navegador",
+        );
+      }
+      function ring(n) {
+        return `<div class="ring" style="--pct:${n}%"><b>${n}%</b></div>`;
+      }
+      function avatar(name) {
+        return (
+          '<div class="avatar">' +
+          esc(
+            name
+              .split(" ")
+              .map((x) => x[0])
+              .slice(0, 2)
+              .join(""),
+          ) +
+          "</div>"
+        );
+      }
+      function dateKey(d = new Date()) {
+        return [
+          d.getFullYear(),
+          String(d.getMonth() + 1).padStart(2, "0"),
+          String(d.getDate()).padStart(2, "0"),
+        ].join("-");
+      }
+      function shiftDate(date, n) {
+        const d = new Date(date + "T12:00:00");
+        d.setDate(d.getDate() + n);
+        return dateKey(d);
+      }
+      function dateLabel(key, opts = { day: "numeric", month: "short" }) {
+        return new Date(key + "T12:00:00").toLocaleDateString(
+          lang === "en" ? "en-US" : "es-EC",
+          opts,
+        );
+      }
+      document.querySelectorAll("button.language").forEach(
+        (b) =>
+          (b.onclick = () => {
+            const draft = Array.from(
+              document.querySelectorAll("form [name]"),
+              (el) => el.value,
+            );
+            lang = b.lang;
+            try {
+              localStorage.setItem("bravo.lang", lang);
+            } catch {}
+            render();
+            document.querySelectorAll("form [name]").forEach((el, i) => {
+              if (draft[i] !== undefined) el.value = draft[i];
+            });
+          }),
+      );
+      window.addEventListener("pageshow", (e) => {
+        if (e.persisted) {
+          language();
+          render();
+        }
+      });
+      const today = dateKey();
+      const subjects = [
+        ["Programming", "Programación"],
+        ["Networks", "Redes"],
+        ["Statistics", "Estadística"],
+        ["Other", "Otra"],
+      ];
+      let data = read(
+        key,
+        [
+          [["Prepare API lab", "Preparar práctica de API"], 0, 0, false],
+          [
+            ["Review routing tables", "Repasar tablas de enrutamiento"],
+            1,
+            0,
+            false,
+          ],
+          [
+            [
+              "Finish probability worksheet",
+              "Terminar ejercicios de probabilidad",
+            ],
+            2,
+            0,
+            true,
+          ],
+          [["Submit weekly report", "Enviar informe semanal"], 3, 1, false],
+          [["Database exercise", "Ejercicio de bases de datos"], 0, 2, false],
+          [["Network diagrams", "Diagramas de red"], 1, 3, true],
+        ].map(([text, subject, d, done], id) => ({
+          id,
+          text,
+          subject,
+          day: shiftDate(today, d),
+          done,
+        })),
+      );
+      let selected = today,
+        edit = null,
+        filter = 0;
+      function render() {
+        const first = shiftDate(
+          selected,
+          -((new Date(selected + "T12:00:00").getDay() + 6) % 7),
+        );
+        const week = Array.from({ length: 7 }, (_, i) => shiftDate(first, i));
+        const list = data.filter(
+          (x) =>
+            x.day === selected &&
+            (!filter || (filter === 1 ? !x.done : x.done)),
+        );
+        const current = data.find((x) => x.id === edit);
+        const all = data.filter((x) => week.includes(x.day)),
+          done = all.filter((x) => x.done).length;
+        const options = [
+          t("All tasks", "Todas"),
+          t("Pending", "Pendientes"),
+          t("Completed", "Completadas"),
+        ];
+        frame(`<section><div><small>${t("STUDY PLANNER", "AGENDA DE ESTUDIO")}</small><h1>${t("My week", "Mi semana")}</h1><p>${dateLabel(first)} – ${dateLabel(week[6], { day: "numeric", month: "short", year: "numeric" })}</p></div><div class="actions"><button data-days="-7" aria-label="${t("Previous week", "Semana anterior")}">←</button><button data-days="0">${t("Today", "Hoy")}</button><button data-days="7" aria-label="${t("Next week", "Semana siguiente")}">→</button></div></section>
+ <div class="layout"><div class="stack"><article><div class="flex"><h2>${t("Calendar", "Calendario")}</h2><small>${all.length} ${t("TASKS", "TAREAS")}</small></div>
+ <div class="week">${week.map((day) => `<button data-day="${day}" aria-pressed="${day === selected}"><span>${dateLabel(day, { weekday: "short" })}</span><b>${+day.slice(-2)}</b><i>${data.filter((x) => x.day === day && !x.done).length || "–"}</i></button>`).join("")}</div>
+ <div class="flex"><h2>${dateLabel(selected, { weekday: "long", day: "numeric", month: "short" })}</h2><select aria-label="${t("View", "Mostrar")}" id="filter">${options.map((name, i) => `<option value="${i}" ${i === filter ? "selected" : ""}>${name}</option>`).join("")}</select></div>
+ ${list.map((x) => `<div class="row"><input type="checkbox" aria-label="${esc(local(x.text))}" data-done="${x.id}" ${x.done ? "checked" : ""}><div class="grow"><span class="muted">${local(subjects[x.subject])}</span><h3 class="${x.done ? "done" : ""}">${esc(local(x.text))}</h3></div><button data-edit="${x.id}">${t("Edit", "Editar")}</button><button data-delete="${x.id}" aria-label="${t("Delete", "Eliminar")}">×</button></div>`).join("") || '<p class="empty">' + t("No tasks here yet.", "Sin tareas para esta fecha.") + "</p>"}</article>
+ <aside><h2>${t("Workload by course", "Carga por materia")}</h2>${
+   subjects
+     .map((s, i) => {
+       const a = all.filter((x) => x.subject === i);
+       return a.length
+         ? `<div class="flex" style="margin-top:12px"><p>${local(s)}</p><b>${a.filter((x) => x.done).length} / ${a.length}</b></div><div class="bar" style="margin-bottom:0"><div style="width:${(100 * a.filter((x) => x.done).length) / a.length}%"></div></div>`
+         : "";
+     })
+     .join("") || "<p>—</p>"
+ }</aside></div>
+ <div><div class="hero"><div><small>${t("WEEKLY PROGRESS", "PROGRESO SEMANAL")}</small><strong>${done} / ${all.length}</strong><p>${t("Tasks completed", "Tareas completadas")}</p></div>${ring(Math.round((100 * done) / (all.length || 1)))}</div>
+ <form><h2>${current ? t("Edit task", "Editar tarea") : t("New task", "Nueva tarea")}</h2><label>${t("Task", "Actividad")}<input name="task" required maxlength="100" placeholder="${t("Read chapter 3", "Leer capítulo 3")}" value="${esc(current ? local(current.text) : "")}"></label>
+ <label>${t("Course", "Materia")}<select name="subject">${subjects.map((s, i) => `<option value="${i}" ${i === current?.subject ? "selected" : ""}>${local(s)}</option>`).join("")}</select></label><label>${t("Due date", "Fecha de entrega")}<input required type="date" name="day" value="${current?.day || selected}"></label>
+ <button class="primary">${current ? t("Save changes", "Guardar cambios") : t("Add task", "Agregar tarea")}</button>${current ? '<button type="button" id="cancel">' + t("Cancel", "Cancelar") + "</button>" : ""}</form></div></div>`);
+        document.querySelectorAll("[data-days]").forEach(
+          (b) =>
+            (b.onclick = () => {
+              selected = +b.dataset.days
+                ? shiftDate(selected, +b.dataset.days)
+                : today;
+              edit = null;
+              render();
+            }),
+        );
+        document.querySelectorAll("[data-day]").forEach(
+          (b) =>
+            (b.onclick = () => {
+              selected = b.dataset.day;
+              edit = null;
+              render();
+            }),
+        );
+        $("#filter").onchange = (e) => {
+          filter = +e.target.value;
+          render();
+        };
+        document.querySelectorAll("[data-done]").forEach(
+          (b) =>
+            (b.onchange = () => {
+              data.find((x) => x.id === +b.dataset.done).done = b.checked;
+              save();
+            }),
+        );
+        document.querySelectorAll("[data-edit]").forEach(
+          (b) =>
+            (b.onclick = () => {
+              edit = +b.dataset.edit;
+              render();
+              $("input[name=task]").focus();
+            }),
+        );
+        document.querySelectorAll("[data-delete]").forEach(
+          (b) =>
+            (b.onclick = () => {
+              if (confirm(t("Delete this task?", "¿Eliminar esta tarea?"))) {
+                data = data.filter((x) => x.id !== +b.dataset.delete);
+                edit = null;
+                save();
+              }
+            }),
+        );
+        if (current)
+          $("#cancel").onclick = () => {
+            edit = null;
+            render();
+          };
+        $("form").onsubmit = (e) => {
+          e.preventDefault();
+          const f = new FormData(e.target);
+          const text = f.get("task").trim();
+          if (!text) return;
+          selected = f.get("day");
+          const fields = { text, day: selected, subject: +f.get("subject") };
+          if (current) Object.assign(current, fields);
+          else data.push({ id: Date.now(), done: false, ...fields });
+          edit = null;
+          filter = 0;
+          save();
+        };
+      }
+      render();
+    </script>
+  </body>
+</html>
