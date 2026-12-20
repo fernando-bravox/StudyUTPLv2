@@ -1,0 +1,9 @@
+{
+  "id": "study",
+  "port": 4108,
+  "keys": [
+    "portfolio.study.v2"
+  ],
+  "cover": "../showcase/preview.jpg",
+  "app": "../showcase/index.html"
+}
