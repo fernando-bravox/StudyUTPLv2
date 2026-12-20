@@ -6,6 +6,16 @@ Create, edit and delete assignments, mark them complete and export the week as C
 
 ![StudyUTPL web interface](showcase/preview.jpg)
 
+## Workspace navigation
+
+**Overview** · Weekly planner · Pending tasks · Study sessions · Exams · Course progress
+
+**Resumen** · Agenda semanal · Pendientes · Sesiones de estudio · Exámenes · Avance por materia
+
+Open a report row to schedule a follow-up. Search and filter the report before exporting CSV. The calendar and study sessions records are saved with the active account and workspace. Guest changes last only for the current visit.
+
+Entra desde el portafolio o usa el servidor SQLite para ver las seis secciones. El archivo HTML sin sesión mantiene la vista principal.
+
 ## Run StudyUTPL with accounts and SQLite
 
 [Download this repository as a ZIP](https://github.com/fernando-bravox/StudyUTPLv2/archive/refs/heads/main.zip). Extract it, open a terminal at the repository root and use Node.js 24. This edition uses built-in Node modules and the bundled browser client.

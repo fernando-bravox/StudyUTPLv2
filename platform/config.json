@@ -2,7 +2,8 @@
   "id": "study",
   "port": 4108,
   "keys": [
-    "portfolio.study.v2"
+    "portfolio.study.v2",
+    "sections"
   ],
   "cover": "../showcase/preview.jpg",
   "app": "../showcase/index.html"
